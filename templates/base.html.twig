@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>{% block title %}Admin | Dashboard{% endblock %}</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.css') }}"/>
+    <link rel="stylesheet" href="{{ asset('assets/css/fonts/css/font-awesome.css') }}"/>
+    <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}"/>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body class="padTop53">
+<div id="wrap">
+    <div id="top">
+        <nav class="navbar navbar-inverse navbar-fixed-top" style="padding-top: 10px;">
+            <a data-original-title="Show/Hide Menu" data-placement="bottom" data-tooltip="tooltip"
+               class="accordion-toggle btn btn-primary btn-sm visible-xs" data-toggle="collapse" href="#menu" id="menu-toggle">
+                <i class="icon-align-justify"></i>
+            </a>
+            <header class="navbar-header">
+                <a href="{{ path('app_product_index') }}" class="navbar-brand">
+                    <img src="{{ asset('assets/imgs/logo.png') }}" alt=""/>
+                </a>
+            </header>
+            <ul class="nav navbar-top-links navbar-right">
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="icon-user"></i>&nbsp; <i class="icon-chevron-down"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li><a href="#"><i class="icon-user"></i> Profile</a></li>
+                        <li class="divider"></li>
+
+                        <li><a href="#"><i class="icon-signout"></i> Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <div id="left">
+        <div class="media user-media well-small">
+            <a class="user-link" href="#">
+                <img class="media-object img-thumbnail user-img" alt="User Picture" src="{{ asset('assets/imgs/user.gif') }}"/>
+            </a>
+            <br/>
+            <div class="media-body">
+                <h5 class="media-heading">Aziz</h5>
+                <ul class="list-unstyled user-info">
+                    <li><a class="btn btn-success btn-xs btn-circle" style="width:10px;height:12px;"></a> en ligne</li>
+                </ul>
+            </div>
+            <br/>
+        </div>
+        <ul id="menu" class="collapse">
+            <li class="panel">
+                <a href="{{ path('app_product_index') }}"><i class="icon-edit"></i> Nos produits</a>
+            </li>
+            <li class="panel">
+                <a href="{{ path('app_category_index') }}"><i class="icon-edit"></i> Nos catégories</a>
+            </li>
+        </ul>
+    </div>
+
+    <div id="content">
+
+        <div class="inner" style="min-height:1200px;">
+            {% block body %}{% endblock %}
+        </div>
+    </div>
+</div>
+
+<div id="footer">
+    <p>&copy; <a href="https://menchari.codeberg.page">menchari</a> &nbsp;2024 &nbsp;</p>
+</div>
+
+<script src="{{ asset('assets/js/jquery-2.0.3.min.js') }}"></script>
+<script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
+{% block javascripts %}{% endblock %}
+</body>
+</html>

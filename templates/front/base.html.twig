@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Pomato{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ asset('front/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('front/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('front/css/responsive.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="main-layout">
+
+    <header>
+        <div class="header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 logo_section">
+                        <div class="logo">
+                            <a href="{{ path('front_home') }}">
+                                <img src="{{ asset('front/images/logo.png') }}" alt="logo">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="menu-area">
+                            <nav class="main-menu">
+                                <ul class="menu-area-main">
+                                    <li><a href="{{ path('front_home') }}">Accueil</a></li>
+                                    <li><a href="{{ path('front_products') }}">Produits</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    {% block body %}{% endblock %}
+
+    <footer>
+        <div class="footer">
+            <div class="copyright">
+                <div class="container">
+                    <p>© {{ 'now'|date('Y') }} Pomato. Tous droits réservés.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ asset('front/js/jquery.min.js') }}"></script>
+    <script src="{{ asset('front/js/popper.min.js') }}"></script>
+    <script src="{{ asset('front/js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produit{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-lg-12"><h2>Produit</h2></div>
+</div>
+<hr/>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">Détails du produit n° {{ product.id }}</div>
+            <div class="panel-body">
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr><th>id</th><td>{{ product.id }}</td></tr>
+                        <tr><th>nom</th><td>{{ product.name }}</td></tr>
+                        <tr><th>prix</th><td>{{ product.price|number_format(2, ',', ' ') }}</td></tr>
+                        <tr><th>description</th><td>{{ product.description|default('—') }}</td></tr>
+                        <tr>
+                            <th>catégorie</th>
+                            <td>{{ product.category ? product.category.title : '—' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <a href="{{ path('app_product_index') }}" class="btn btn-default">Retour à la liste</a>
+                <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="btn btn-primary">modifier</a>
+                {{ include('product/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
