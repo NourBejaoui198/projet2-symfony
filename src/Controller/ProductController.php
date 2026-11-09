@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Controller;
 
 use App\Entity\Product;
@@ -9,6 +8,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/product')]
@@ -22,6 +22,7 @@ final class ProductController extends AbstractController
         ]);
     }
 
+    // ADD NEW PRODUCT WITH IMAGE UPLOAD
     #[Route('/new', name: 'app_product_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -30,6 +31,32 @@ final class ProductController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
+            // Get uploaded image
+            $imageFile = $form->get('image')->getData();
+
+            if ($imageFile instanceof UploadedFile) {
+
+                // Upload directory
+                $uploadDirectory = $this->getParameter('kernel.project_dir')
+                    . '/public/uploads/products';
+
+                // Create directory if it doesn't exist
+                if (!is_dir($uploadDirectory)) {
+                    mkdir($uploadDirectory, 0775, true);
+                }
+
+                // Generate unique filename
+                $newFilename = bin2hex(random_bytes(16))
+                    . '.' . $imageFile->guessExtension();
+
+                // Move image to upload folder
+                $imageFile->move($uploadDirectory, $newFilename);
+
+                // Save filename in database
+                $product->setImage($newFilename);
+            }
+
             $entityManager->persist($product);
             $entityManager->flush();
 
@@ -42,6 +69,7 @@ final class ProductController extends AbstractController
         ]);
     }
 
+    // SHOW PRODUCT
     #[Route('/{id}', name: 'app_product_show', methods: ['GET'])]
     public function show(Product $product): Response
     {
@@ -50,6 +78,7 @@ final class ProductController extends AbstractController
         ]);
     }
 
+    // EDIT PRODUCT WITH IMAGE UPLOAD
     #[Route('/{id}/edit', name: 'app_product_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Product $product, EntityManagerInterface $entityManager): Response
     {
@@ -57,6 +86,27 @@ final class ProductController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
+            // Get uploaded image
+            $imageFile = $form->get('image')->getData();
+
+            if ($imageFile instanceof UploadedFile) {
+
+                $uploadDirectory = $this->getParameter('kernel.project_dir')
+                    . '/public/uploads/products';
+
+                if (!is_dir($uploadDirectory)) {
+                    mkdir($uploadDirectory, 0775, true);
+                }
+
+                $newFilename = bin2hex(random_bytes(16))
+                    . '.' . $imageFile->guessExtension();
+
+                $imageFile->move($uploadDirectory, $newFilename);
+
+                $product->setImage($newFilename);
+            }
+
             $entityManager->flush();
 
             return $this->redirectToRoute('app_product_index', [], Response::HTTP_SEE_OTHER);
@@ -68,6 +118,7 @@ final class ProductController extends AbstractController
         ]);
     }
 
+    // DELETE PRODUCT
     #[Route('/{id}', name: 'app_product_delete', methods: ['POST'])]
     public function delete(Request $request, Product $product, EntityManagerInterface $entityManager): Response
     {
